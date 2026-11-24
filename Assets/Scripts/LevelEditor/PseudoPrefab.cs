@@ -17,6 +17,8 @@ namespace LevelEditor
 
         public GameObject childGameObject;
 
+        protected bool deactivateBeforeInstantiating = false;
+
         private void Awake()
         {
             stub = GetComponent<PseudoPrefabStub>();
@@ -24,7 +26,7 @@ namespace LevelEditor
 
         private void Start()
         {
-            if (PseudoPrefabManager.Instance.GameEditState == GameEditState.Edit)
+            if (PseudoPrefabManagerBase.Instance.GameEditState == GameEditState.Edit)
                 ResetChild();
         }
 
@@ -33,11 +35,21 @@ namespace LevelEditor
             if (stub == null)
                 stub = GetComponent<PseudoPrefabStub>();
 
-            GameObject prefab = PseudoPrefabManager.LoadAsset(stub.pseudoPrefabSO);
+            GameObject prefab = PseudoPrefabManagerBase.LoadAsset(stub.pseudoPrefabSO);
             // ResetChild may be called again in LoadAsset(), instantiating a child object
             // thus ClearChild() here (not above), otherwise two child objects are instantiated
             ClearChild();
-            childGameObject = Instantiate(prefab, transform.position, transform.rotation, transform);
+            if (deactivateBeforeInstantiating)
+            {
+                bool active = prefab.activeSelf;
+                prefab.SetActive(false);
+                childGameObject = Instantiate(prefab, transform.position, transform.rotation, transform);
+                prefab.SetActive(active);
+            }
+            else
+            {
+                childGameObject = Instantiate(prefab, transform.position, transform.rotation, transform);
+            }
             childGameObject.name = stub.pseudoPrefabSO.prefabName;
 
             EditorGridSnap editorGridSnap = childGameObject.GetComponent<EditorGridSnap>();
@@ -105,6 +117,8 @@ namespace LevelEditor
             }
 
             Setup();
+            if (deactivateBeforeInstantiating)
+                childGameObject.SetActive(true);
         }
 
         private void HandleSpecificPrefabs(string tag)
@@ -392,13 +406,13 @@ namespace LevelEditor
                         Renderer[] renderers = childGameObject.RequestComponentsRecursive<Renderer>();
                         foreach (Renderer renderer in renderers)
                         {
-                            if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                            if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                             {
                                 Material material = new Material(renderer.sharedMaterial);
                                 material.SetColor("_ColourOverlay", new Color32(40, 40, 40, 255));
-                                PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                                PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                             }
-                            renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                            renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         }
                         break;
                     }
@@ -440,7 +454,7 @@ namespace LevelEditor
                     {
                         if (childGameObject.GetComponent<EditorGridSnap>() != null)
                             childGameObject.GetComponent<EditorGridSnap>().enabled = false;
-                        Material mat = PseudoPrefabManager.LoadAsset<Material>(GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs[0]);
+                        Material mat = PseudoPrefabManagerBase.LoadAsset<Material>(GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs[0]);
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
                         Material mat1 = renderer.sharedMaterials[1];
                         renderer.sharedMaterials = new Material[] { mat, mat1 };
@@ -461,11 +475,11 @@ namespace LevelEditor
                         matSO.prefabName = "mat_dlc5_throne_01";
                         matSO.bundleName = "bundle248";
                         matSO.assetPath = "Assets\\downloadablecontent\\dlc05\\dlc_assets\\models\\dressing assets\\materials\\mat_dlc5_ivy_01.mat".Replace("\\", "/");
-                        Material mat1 = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat1 = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         matSO.prefabName = "mat_dlc5_foliage_01";
                         matSO.bundleName = "bundle248";
                         matSO.assetPath = "Assets\\downloadablecontent\\dlc05\\dlc_assets\\models\\dressing assets\\materials\\mat_dlc5_foliage_01.mat".Replace("\\", "/");
-                        Material mat0 = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat0 = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         childGameObject.transform.Find("m_dlc5_vines_A").GetComponent<Renderer>().sharedMaterials = new Material[2] { mat0, mat1 };
                         childGameObject.transform.Find("m_dlc5_vines_B").GetComponent<Renderer>().sharedMaterials = new Material[2] { mat0, mat1 };
                         DestroyImmediate(matSO);
@@ -475,8 +489,8 @@ namespace LevelEditor
                 case "Buoy_01":
                     {
                         PseudoPrefabSO[] matSOs = GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs;
-                        Material mat0 = PseudoPrefabManager.LoadAsset<Material>(matSOs[0]);
-                        Material mat1 = PseudoPrefabManager.LoadAsset<Material>(matSOs[1]);
+                        Material mat0 = PseudoPrefabManagerBase.LoadAsset<Material>(matSOs[0]);
+                        Material mat1 = PseudoPrefabManagerBase.LoadAsset<Material>(matSOs[1]);
                         childGameObject.transform.Find("Buoy_01/Buoy_01").GetComponent<Renderer>().sharedMaterial = mat0;
                         childGameObject.transform.Find("Buoy_01/ripple_1 (11)").GetComponent<Renderer>().sharedMaterial = mat1;
                         break;
@@ -485,7 +499,7 @@ namespace LevelEditor
                 case "Scooter_02":
                     {
                         PseudoPrefabSO[] matSOs = GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs;
-                        Material mat = PseudoPrefabManager.LoadAsset<Material>(matSOs[0]);
+                        Material mat = PseudoPrefabManagerBase.LoadAsset<Material>(matSOs[0]);
                         foreach (Renderer renderer in childGameObject.GetComponentsInChildren<Renderer>())
                             if (renderer.gameObject.name.StartsWith("m_dlc2_scooter"))
                                 renderer.sharedMaterial = mat;
@@ -504,7 +518,7 @@ namespace LevelEditor
                         matSO.prefabName = "Plate";
                         matSO.bundleName = "bundle38";
                         matSO.assetPath = "Assets\\models\\props\\materials\\Plate.mat".Replace("\\", "/");
-                        Material mat1 = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat1 = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         childGameObject.transform.Find("mince_pies_01/m_sk_plate_02").GetComponent<Renderer>().sharedMaterial = mat1;
                         DestroyImmediate(matSO);
                         break;
@@ -515,13 +529,13 @@ namespace LevelEditor
                         Renderer[] renderers = childGameObject.RequestComponentsRecursive<Renderer>();
                         foreach (Renderer renderer in renderers)
                         {
-                            if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                            if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                             {
                                 Material material = new Material(renderer.sharedMaterial);
                                 material.SetFloat("_Power_01", 0.002f);
-                                PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                                PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                             }
-                            renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                            renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         }
                         break;
                     }
@@ -573,7 +587,7 @@ namespace LevelEditor
                         matSO.prefabName = "mat_dlc4_mud_03";
                         matSO.bundleName = "bundle225";
                         matSO.assetPath = "Assets\\downloadablecontent\\dlc04\\dlc_assets\\models\\dressingassets\\materials\\mat_dlc4_mud_03.mat".Replace("\\", "/");
-                        Material mat1 = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat1 = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         childGameObject.GetComponent<Renderer>().sharedMaterial = mat1;
                         DestroyImmediate(matSO);
                         break;
@@ -584,31 +598,31 @@ namespace LevelEditor
                 case "p_dlc4_grass_01":
                     {
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
-                        if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                        if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                         {
                             Material material = new Material(renderer.sharedMaterial);
                             material.SetTextureScale("_Albedo", Vector2.one);
                             material.SetTextureScale("_Normal", Vector2.one);
                             material.SetTextureScale("_RMEA", Vector2.one);
-                            PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                            PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                         }
-                        renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                        renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         break;
                     }
 
                 case "p_dlc4_water_01":
                     {
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
-                        if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                        if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                         {
                             Material material = new Material(renderer.sharedMaterial);
                             material.SetTextureScale("_Diffuse_Map", 0.2f * Vector2.one);
                             material.SetTextureScale("_NormalMap1", Vector2.one);
                             material.SetTextureScale("_NormalMap2", Vector2.one);
                             material.SetTextureOffset("_NormalMap2", Vector2.zero);
-                            PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                            PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                         }
-                        renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                        renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         break;
                     }
 
@@ -616,15 +630,15 @@ namespace LevelEditor
                     {
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
                         renderer.sharedMaterials = new Material[] { renderer.sharedMaterials[1] };
-                        if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                        if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                         {
                             Material material = new Material(renderer.sharedMaterial);
                             material.SetTextureScale("_Albedo", Vector2.one);
                             material.SetTextureScale("_Normal", Vector2.one);
                             material.SetTextureScale("_RMEA", Vector2.one);
-                            PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                            PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                         }
-                        renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                        renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         break;
                     }
 
@@ -697,7 +711,7 @@ namespace LevelEditor
                         matSO.prefabName = "mat_dlc08_dressingassets_03";
                         matSO.bundleName = "bundle355";
                         matSO.assetPath = "Assets\\downloadablecontent\\dlc08\\dlc_assets\\models\\dressing assets\\materials\\mat_dlc08_dressingassets_03.mat".Replace("\\", "/");
-                        Material mat1 = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat1 = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
                         Material mat0 = renderer.sharedMaterials[0];
                         renderer.sharedMaterials = new Material[] { mat0, mat1, mat1 };
@@ -777,7 +791,7 @@ namespace LevelEditor
                         matSO.prefabName = "mat_seaweed_02";
                         matSO.bundleName = "bundle448";
                         matSO.assetPath = "Assets\\downloadablecontent\\dlc13\\assets\\models\\dressing\\materials\\mat_seaweed_02.mat".Replace("\\", "/");
-                        Material mat = PseudoPrefabManager.LoadAsset<Material>(matSO);
+                        Material mat = PseudoPrefabManagerBase.LoadAsset<Material>(matSO);
                         Renderer renderer = childGameObject.GetComponent<Renderer>();
                         renderer.sharedMaterial = mat;
                         DestroyImmediate(matSO);
@@ -805,13 +819,13 @@ namespace LevelEditor
                         Renderer[] renderers = childGameObject.RequestComponentsRecursive<Renderer>();
                         foreach (Renderer renderer in renderers)
                         {
-                            if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
+                            if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(renderer.sharedMaterial.name))
                             {
                                 Material material = new Material(renderer.sharedMaterial);
                                 material.SetTexture("_Detail", null);
-                                PseudoPrefabManager.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
+                                PseudoPrefabManagerBase.Instance.editedMaterials.Add(renderer.sharedMaterial.name, material);
                             }
-                            renderer.sharedMaterial = PseudoPrefabManager.Instance.editedMaterials[renderer.sharedMaterial.name];
+                            renderer.sharedMaterial = PseudoPrefabManagerBase.Instance.editedMaterials[renderer.sharedMaterial.name];
                         }
                         break;
                     }
@@ -853,13 +867,13 @@ namespace LevelEditor
                     }
                 }
                 if (snowIndex == -1) continue;
-                if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(materials[snowIndex].name))
+                if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(materials[snowIndex].name))
                 {
                     Material material = new Material(materials[snowIndex]);
                     material.SetColor("_Colour", new Color32(204, 204, 204, 255));
-                    PseudoPrefabManager.Instance.editedMaterials.Add(materials[snowIndex].name, material);
+                    PseudoPrefabManagerBase.Instance.editedMaterials.Add(materials[snowIndex].name, material);
                 }
-                Material snowMat = PseudoPrefabManager.Instance.editedMaterials[materials[snowIndex].name];
+                Material snowMat = PseudoPrefabManagerBase.Instance.editedMaterials[materials[snowIndex].name];
                 renderer.sharedMaterials = materials.Select((x, i) => i == snowIndex ? snowMat : x).ToArray();
             }
         }
@@ -874,13 +888,13 @@ namespace LevelEditor
                 {
                     Material material = materials[i];
                     if (!material.HasProperty("_SnowColour")) continue;
-                    if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(material.name))
+                    if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(material.name))
                     {
                         Material newMaterial = new Material(material);
                         newMaterial.SetColor("_SnowColour", new Color32(179, 179, 179, 255));
-                        PseudoPrefabManager.Instance.editedMaterials.Add(material.name, newMaterial);
+                        PseudoPrefabManagerBase.Instance.editedMaterials.Add(material.name, newMaterial);
                     }
-                    materials[i] = PseudoPrefabManager.Instance.editedMaterials[material.name];
+                    materials[i] = PseudoPrefabManagerBase.Instance.editedMaterials[material.name];
                 }
                 renderer.sharedMaterials = materials;
             }
@@ -896,13 +910,13 @@ namespace LevelEditor
                 {
                     Material material = materials[i];
                     if (!material.name.StartsWith("mat_dlc9_snow_") || !material.HasProperty("_Colour")) continue;
-                    if (!PseudoPrefabManager.Instance.editedMaterials.ContainsKey(material.name))
+                    if (!PseudoPrefabManagerBase.Instance.editedMaterials.ContainsKey(material.name))
                     {
                         Material newMaterial = new Material(material);
                         newMaterial.SetColor("_Colour", new Color32(169, 169, 169, 255));
-                        PseudoPrefabManager.Instance.editedMaterials.Add(material.name, newMaterial);
+                        PseudoPrefabManagerBase.Instance.editedMaterials.Add(material.name, newMaterial);
                     }
-                    materials[i] = PseudoPrefabManager.Instance.editedMaterials[material.name];
+                    materials[i] = PseudoPrefabManagerBase.Instance.editedMaterials[material.name];
                 }
                 renderer.sharedMaterials = materials;
             }

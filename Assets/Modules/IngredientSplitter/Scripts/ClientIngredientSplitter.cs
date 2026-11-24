@@ -56,7 +56,7 @@ namespace IngredientSplitterMod
             outputAssembledNode = RecipeHelper.GetIngredientOrderNode(outputPrefab).Simpilfy();
             ingredientCnt = 0;
 
-            GameObject uiPrefab = PseudoPrefabManager.LoadAsset(splitter.cookingUISO);
+            GameObject uiPrefab = PseudoPrefabManagerBase.LoadAsset(splitter.cookingUISO);
             GameObject ui = GameUtils.InstantiateUIController(uiPrefab, "HoverIconCanvas");
             cntUI = ui.GetComponent<CookingUIController>();
             cntUI.SetFollowTransform(NetworkUtils.FindVisualRoot(gameObject), Vector3.zero);

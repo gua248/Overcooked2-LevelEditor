@@ -11,9 +11,9 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCustomIngredientStub ingredientStub = (SetupCustomIngredientStub)stub;
-            GameObject ingredientsContentsUI = ingredientStub.ingredientContentUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(ingredientStub.ingredientContentUIPrefabSO);
-            GameObject throwParticle = ingredientStub.throwParticleSO == null ? null : PseudoPrefabManager.LoadAsset(ingredientStub.throwParticleSO);
-            GameObject progressUIPrefab = ingredientStub.progressUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(ingredientStub.progressUIPrefabSO);
+            GameObject ingredientsContentsUI = ingredientStub.ingredientContentUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(ingredientStub.ingredientContentUIPrefabSO);
+            GameObject throwParticle = ingredientStub.throwParticleSO == null ? null : PseudoPrefabManagerBase.LoadAsset(ingredientStub.throwParticleSO);
+            GameObject progressUIPrefab = ingredientStub.progressUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(ingredientStub.progressUIPrefabSO);
 
             IngredientContentGUI ingredientContentGUI = GetComponent<IngredientContentGUI>();
             ThrowableItem throwableItem = GetComponent<ThrowableItem>();

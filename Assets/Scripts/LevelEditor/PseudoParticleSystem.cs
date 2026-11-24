@@ -29,13 +29,13 @@ namespace LevelEditor
             if (pseudoParticleSystemStub.meshSO != null)
             {
                 psr.renderMode = ParticleSystemRenderMode.Mesh;
-                Mesh mesh = PseudoPrefabManager.LoadMeshSubAsset(pseudoParticleSystemStub.meshSO);
+                Mesh mesh = PseudoPrefabManagerBase.LoadMeshSubAsset(pseudoParticleSystemStub.meshSO);
                 psr.SetMeshes(new Mesh[] { mesh });
             }
 
             if (pseudoParticleSystemStub.materialSO != null)
             {
-                Material material = PseudoPrefabManager.LoadAsset<Material>(pseudoParticleSystemStub.materialSO);
+                Material material = PseudoPrefabManagerBase.LoadAsset<Material>(pseudoParticleSystemStub.materialSO);
                 psr.sharedMaterial = material;
             }
             gameObject.SetActive(false);

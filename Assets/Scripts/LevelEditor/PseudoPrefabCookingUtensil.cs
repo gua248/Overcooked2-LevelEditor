@@ -76,7 +76,7 @@ namespace LevelEditor
                 OrderDefinitionNode[] orderDefinitionNodes = cookingUtensilStub.allowedIngredientSOs.Select(x =>
                 {
                     if (x is PseudoPrefabSORecipe)
-                        return PseudoPrefabManager.LoadAsset<OrderDefinitionNode>(x as PseudoPrefabSORecipe);
+                        return PseudoPrefabManagerBase.LoadAsset<OrderDefinitionNode>(x as PseudoPrefabSORecipe);
                     else if (x is CustomRecipeSO)
                         return RecipeHelper.GetOrderDefinitionNodeCustomRecipe(x as CustomRecipeSO);
                     else if (x is PseudoPrefabSO)
@@ -130,7 +130,7 @@ namespace LevelEditor
                         if (i < models.Length && models[i] != null)
                             prefab = models[i];
                         else if (i < modelSOs.Length && modelSOs[i] != null)
-                            prefab = PseudoPrefabManager.LoadAsset(modelSOs[i]);
+                            prefab = PseudoPrefabManagerBase.LoadAsset(modelSOs[i]);
                         else
                         {
                             int index = oldLookupArray.FindIndex_Predicate(x => x.m_content.Equals(orderDefinitionNodes[i]));

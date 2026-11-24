@@ -11,9 +11,9 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabCleanPlateStackStub stackStub = (PseudoPrefabCleanPlateStackStub)stub;
-            if (PseudoPrefabManager.Instance.GameEditState == GameEditState.Edit)
+            if (PseudoPrefabManagerBase.Instance.GameEditState == GameEditState.Edit)
             {
-                GameObject platePrefab = PseudoPrefabManager.LoadAsset(stackStub.platePseudoPrefabSO);
+                GameObject platePrefab = PseudoPrefabManagerBase.LoadAsset(stackStub.platePseudoPrefabSO);
                 Stack stack = childGameObject.GetComponent<Stack>();
 
                 List<GameObject> plates = new List<GameObject>();

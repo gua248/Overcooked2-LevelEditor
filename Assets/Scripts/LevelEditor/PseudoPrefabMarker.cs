@@ -11,8 +11,8 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabMarkerStub markerStub = (PseudoPrefabMarkerStub)stub;
-            greenLightstripMaterial = PseudoPrefabManager.LoadAsset<Material>(markerStub.activeLightstripMaterialSO);
-            inactiveLightstripMaterial = PseudoPrefabManager.LoadAsset<Material>(markerStub.inactiveLightstripMaterialSO);
+            greenLightstripMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(markerStub.activeLightstripMaterialSO);
+            inactiveLightstripMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(markerStub.inactiveLightstripMaterialSO);
             redLightstripMaterial = new Material(greenLightstripMaterial);
             redLightstripMaterial.SetColor("_Color", new Color32(255, 30, 30, 255));
             redLightstripMaterial.SetColor("_EmissionColor", Color.red);

@@ -15,8 +15,8 @@ namespace LevelEditor
             childGameObject.GetComponent<TriggerDisableScript>().m_startEnabled = switchStub.startEnabled;
 
             var cos = childGameObject.GetComponent<SwitchCosmeticDecisions>();
-            cos.m_activeMaterial = PseudoPrefabManager.LoadAsset<Material>(switchStub.activeMaterial);
-            cos.m_inactiveMaterial = PseudoPrefabManager.LoadAsset<Material>(switchStub.inactiveMaterial);
+            cos.m_activeMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(switchStub.activeMaterial);
+            cos.m_inactiveMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(switchStub.inactiveMaterial);
             cos.m_buttonBit.sharedMaterial = cos.m_activeMaterial;
 
             Transform transform = childGameObject.transform.Find("Switch_Base");

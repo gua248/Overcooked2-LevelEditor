@@ -21,7 +21,7 @@ namespace LevelEditor
             // custom prefabs can be in the scene or instantiated
             // for custom prefabs in the scene, Setup & LateSetup are called in PseudoPrefabManager
             // for custom prefabs instantiated at runtime, Setup is called here (such prefabs should not have LateSetup)
-            if (PseudoPrefabManager.Instance.GameEditState == GameEditState.Game)
+            if (PseudoPrefabManagerBase.Instance.GameEditState == GameEditState.Game)
             {
                 if (!isSetup)
                 {
@@ -32,7 +32,7 @@ namespace LevelEditor
 
         private void Start()
         {
-            if (PseudoPrefabManager.Instance.GameEditState == GameEditState.Edit)
+            if (PseudoPrefabManagerBase.Instance.GameEditState == GameEditState.Edit)
                 Setup();
         }
 

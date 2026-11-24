@@ -11,9 +11,9 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabTeleportalStub teleportalStub = (PseudoPrefabTeleportalStub)stub;
-            Material material = PseudoPrefabManager.LoadAsset<Material>(teleportalStub.materialSOs[(int)teleportalStub.portalColor]);
+            Material material = PseudoPrefabManagerBase.LoadAsset<Material>(teleportalStub.materialSOs[(int)teleportalStub.portalColor]);
             childGameObject.transform.Find("Portal/m_wizard_portal_02").GetComponent<Renderer>().material = material;
-            Material material1 = PseudoPrefabManager.LoadAsset<Material>(teleportalStub.pfxMaterialSOs[(int)teleportalStub.portalColor]);
+            Material material1 = PseudoPrefabManagerBase.LoadAsset<Material>(teleportalStub.pfxMaterialSOs[(int)teleportalStub.portalColor]);
             Color color = teleportalStub.pfxColors[(int)teleportalStub.portalColor];
             if (teleportalStub.portalColor == PseudoPrefabTeleportalStub.PortalColor.Blue || teleportalStub.portalColor == PseudoPrefabTeleportalStub.PortalColor.Tree)
             {

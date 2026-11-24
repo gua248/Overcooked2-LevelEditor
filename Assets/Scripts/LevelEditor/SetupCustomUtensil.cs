@@ -11,10 +11,10 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCustomUtensilStub utensilStub = (SetupCustomUtensilStub)stub;
-            GameObject ingredientsContentsUI = utensilStub.ingredientContentUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(utensilStub.ingredientContentUIPrefabSO);
-            GameObject sludge = utensilStub.sludgeSO == null ? null : PseudoPrefabManager.LoadAsset(utensilStub.sludgeSO);
-            GameObject spawnEffect = utensilStub.spawnEffectSO == null ? null : PseudoPrefabManager.LoadAsset(utensilStub.spawnEffectSO);
-            GameObject progressUIPrefab = utensilStub.progressUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(utensilStub.progressUIPrefabSO);
+            GameObject ingredientsContentsUI = utensilStub.ingredientContentUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(utensilStub.ingredientContentUIPrefabSO);
+            GameObject sludge = utensilStub.sludgeSO == null ? null : PseudoPrefabManagerBase.LoadAsset(utensilStub.sludgeSO);
+            GameObject spawnEffect = utensilStub.spawnEffectSO == null ? null : PseudoPrefabManagerBase.LoadAsset(utensilStub.spawnEffectSO);
+            GameObject progressUIPrefab = utensilStub.progressUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(utensilStub.progressUIPrefabSO);
 
             IngredientContentGUI ingredientContentGUI = GetComponent<IngredientContentGUI>();
             AttachedOrderCosmeticDecisions attachedOrderCosmeticDecisions = GetComponent<AttachedOrderCosmeticDecisions>();

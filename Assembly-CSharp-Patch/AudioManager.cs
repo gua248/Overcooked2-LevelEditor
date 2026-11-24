@@ -377,7 +377,7 @@ public class AudioManager : Manager
                 string assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 allAudioDirectorySOs.Add(AssetDatabase.LoadAssetAtPath<PseudoPrefabSO>(assetPath));
             }
-			AudioDirectoryData[] allAudioDirectoryData = allAudioDirectorySOs.Select(x => PseudoPrefabManager.LoadAsset<AudioDirectoryData>(x)).ToArray();
+			AudioDirectoryData[] allAudioDirectoryData = allAudioDirectorySOs.Select(x => PseudoPrefabManagerBase.LoadAsset<AudioDirectoryData>(x)).ToArray();
 			int index = -1;
             for (int i = 0; i < allAudioDirectoryData.Length; i++)
             {
@@ -437,7 +437,7 @@ public class AudioManager : Manager
                 string assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 allAudioDirectorySOs.Add(AssetDatabase.LoadAssetAtPath<PseudoPrefabSO>(assetPath));
             }
-            AudioDirectoryData[] allAudioDirectoryData = allAudioDirectorySOs.Select(x => PseudoPrefabManager.LoadAsset<AudioDirectoryData>(x)).ToArray();
+            AudioDirectoryData[] allAudioDirectoryData = allAudioDirectorySOs.Select(x => PseudoPrefabManagerBase.LoadAsset<AudioDirectoryData>(x)).ToArray();
             int index = -1;
             for (int i = 0; i < allAudioDirectoryData.Length; i++)
             {

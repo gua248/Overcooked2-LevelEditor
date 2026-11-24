@@ -11,8 +11,8 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCustomSinkStub sinkStub = (SetupCustomSinkStub)stub;
-            GameObject progressUIPrefab = sinkStub.progressUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(sinkStub.progressUIPrefabSO);
-            GameObject cleanPlateStack = sinkStub.cleanPlateStackSO == null ? null : PseudoPrefabManager.LoadAsset(sinkStub.cleanPlateStackSO);
+            GameObject progressUIPrefab = sinkStub.progressUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(sinkStub.progressUIPrefabSO);
+            GameObject cleanPlateStack = sinkStub.cleanPlateStackSO == null ? null : PseudoPrefabManagerBase.LoadAsset(sinkStub.cleanPlateStackSO);
 
             if (sinkStub.washingPart != null && sinkStub.washingPart.GetComponent<WashingStation>() != null)
                 sinkStub.washingPart.GetComponent<WashingStation>().m_progressUIPrefab = progressUIPrefab.GetComponent<ProgressUIController>();

@@ -62,8 +62,10 @@ namespace Steamworks
 		public static AppId_t GetAppID()
 		{
 			return new AppId_t(123456);
+			// patch
             //InteropHelp.TestIfAvailableClient();
 			//return (AppId_t)NativeMethods.ISteamUtils_GetAppID();
+			// patch
 		}
 
 		public static void SetOverlayNotificationPosition(ENotificationPosition eNotificationPosition)

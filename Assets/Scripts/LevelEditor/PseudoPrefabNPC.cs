@@ -9,7 +9,7 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabNPCStub NPCStub = (PseudoPrefabNPCStub)stub;
-            RuntimeAnimatorController controller = PseudoPrefabManager.LoadAsset<RuntimeAnimatorController>(NPCStub.animatorControllerSO);
+            RuntimeAnimatorController controller = PseudoPrefabManagerBase.LoadAsset<RuntimeAnimatorController>(NPCStub.animatorControllerSO);
             Animator animator = childGameObject.GetComponent<Animator>();
             if (animator != null)
             {

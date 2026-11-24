@@ -12,8 +12,8 @@ namespace LevelEditor
         {
             PseudoPrefabPressureSwitchStub switchStub = (PseudoPrefabPressureSwitchStub)stub;
             PressureSwitchCosmeticDecisions cos = childGameObject.GetComponent<PressureSwitchCosmeticDecisions>();
-            cos.m_occupiedMaterial = PseudoPrefabManager.LoadAsset<Material>(switchStub.occupiedMaterialSO);
-            cos.m_unoccuppiedMaterial = PseudoPrefabManager.LoadAsset<Material>(switchStub.unoccupiedMaterialSO);
+            cos.m_occupiedMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(switchStub.occupiedMaterialSO);
+            cos.m_unoccuppiedMaterial = PseudoPrefabManagerBase.LoadAsset<Material>(switchStub.unoccupiedMaterialSO);
             cos.m_buttonBit.sharedMaterial = cos.m_unoccuppiedMaterial;
 
             var triggerOnObject = childGameObject.GetComponents<TriggerOnObject>();

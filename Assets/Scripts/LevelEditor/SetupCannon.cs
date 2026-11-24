@@ -15,14 +15,14 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCannonStub cannonStub = (SetupCannonStub)stub;
-            GameObject modelPrefab = PseudoPrefabManager.LoadAsset(cannonStub.modelSO);
-            Material modelMat = PseudoPrefabManager.LoadAsset<Material>(cannonStub.modelMatSO);
-            GameObject targetPrefab = PseudoPrefabManager.LoadAsset(cannonStub.targetSO);
-            Material targetMat = PseudoPrefabManager.LoadAsset<Material>(cannonStub.targetMatSO);
-            RuntimeAnimatorController targetAnimator = PseudoPrefabManager.LoadAsset<RuntimeAnimatorController>(cannonStub.targetAnimatorSO);
-            Mesh runPuff = PseudoPrefabManager.LoadMeshSubAsset(cannonStub.runPuffSO);
-            Material matSmoke = PseudoPrefabManager.LoadAsset<Material>(cannonStub.matSmokeSO);
-            Material matConfetti = PseudoPrefabManager.LoadAsset<Material>(cannonStub.matConfettiSO);
+            GameObject modelPrefab = PseudoPrefabManagerBase.LoadAsset(cannonStub.modelSO);
+            Material modelMat = PseudoPrefabManagerBase.LoadAsset<Material>(cannonStub.modelMatSO);
+            GameObject targetPrefab = PseudoPrefabManagerBase.LoadAsset(cannonStub.targetSO);
+            Material targetMat = PseudoPrefabManagerBase.LoadAsset<Material>(cannonStub.targetMatSO);
+            RuntimeAnimatorController targetAnimator = PseudoPrefabManagerBase.LoadAsset<RuntimeAnimatorController>(cannonStub.targetAnimatorSO);
+            Mesh runPuff = PseudoPrefabManagerBase.LoadMeshSubAsset(cannonStub.runPuffSO);
+            Material matSmoke = PseudoPrefabManagerBase.LoadAsset<Material>(cannonStub.matSmokeSO);
+            Material matConfetti = PseudoPrefabManagerBase.LoadAsset<Material>(cannonStub.matConfettiSO);
 
             CannonCosmeticDecisions cannonCosmeticDecisions = GetComponent<CannonCosmeticDecisions>();
 

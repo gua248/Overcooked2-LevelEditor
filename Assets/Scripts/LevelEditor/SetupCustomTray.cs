@@ -12,7 +12,7 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCustomTrayStub trayStub = (SetupCustomTrayStub)stub;
-            GameObject sludge = trayStub.sludgeSO == null ? null : PseudoPrefabManager.LoadAsset(trayStub.sludgeSO);
+            GameObject sludge = trayStub.sludgeSO == null ? null : PseudoPrefabManagerBase.LoadAsset(trayStub.sludgeSO);
 
             TrayCosmeticDecisions trayCosmeticDecisions = GetComponent<TrayCosmeticDecisions>();
             Tray tray = GetComponent<Tray>();

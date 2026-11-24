@@ -11,7 +11,7 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabMeshWithMaterialStub meshStub = (PseudoPrefabMeshWithMaterialStub)stub;
-            Material material = PseudoPrefabManager.LoadAsset<Material>(meshStub.materialSO);
+            Material material = PseudoPrefabManagerBase.LoadAsset<Material>(meshStub.materialSO);
             foreach (Renderer renderer in childGameObject.GetComponentsInChildren<Renderer>())
             {
                 renderer.sharedMaterial = material;

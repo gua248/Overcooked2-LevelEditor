@@ -11,11 +11,11 @@ public class TargetSceneSaveValidator : UnityEditor.AssetModificationProcessor
 {
     public static bool CheckPrepareForBuilding(Scene activeScene)
     {
-        PseudoPrefabManager pseudoPrefabManager = activeScene.GetRootGameObjects()
-            .Select(root => root.GetComponent<PseudoPrefabManager>())
+        PseudoPrefabManagerBase pseudoPrefabManagerBase = activeScene.GetRootGameObjects()
+            .Select(root => root.GetComponent<PseudoPrefabManagerBase>())
             .FirstOrDefault(comp => comp != null);
 
-        if (pseudoPrefabManager != null && !pseudoPrefabManager.prepareForBuilding)
+        if (pseudoPrefabManagerBase != null && !pseudoPrefabManagerBase.prepareForBuilding)
         {
             // 弹出提示
             if (Application.systemLanguage == SystemLanguage.Chinese)

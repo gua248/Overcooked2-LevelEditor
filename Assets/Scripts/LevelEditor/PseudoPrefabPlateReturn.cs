@@ -15,8 +15,8 @@ namespace LevelEditor
         {
             PseudoPrefabPlateReturnStub plateReturnStub = (PseudoPrefabPlateReturnStub)stub;
 
-            dirtyPlateStack = PseudoPrefabManager.LoadAsset(plateReturnStub.dirtyPlateStackSO);
-            cleanPlateStack = PseudoPrefabManager.LoadAsset(plateReturnStub.cleanPlateStackSO);
+            dirtyPlateStack = PseudoPrefabManagerBase.LoadAsset(plateReturnStub.dirtyPlateStackSO);
+            cleanPlateStack = PseudoPrefabManagerBase.LoadAsset(plateReturnStub.cleanPlateStackSO);
 
             PlateReturnStation plateReturnStation = childGameObject.GetComponent<PlateReturnStation>();
             plateReturnStation.m_stackPrefab = plateReturnStub.returnClean ? cleanPlateStack : dirtyPlateStack;

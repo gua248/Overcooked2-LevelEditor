@@ -1,3 +1,4 @@
+using LevelEditor;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,7 +38,8 @@ namespace Team17.Online.Multiplayer.Messaging
 				GameObject source = m_spawnables[_id];
 				GameObject gameObject = source.Instantiate(_position, _rotation);
 				// patch
-				gameObject.SetActive(true);
+				if (PseudoPrefabManagerBase.Instance != null && PseudoPrefabManagerBase.Instance is PseudoPrefabManager)
+					gameObject.SetActive(true);
 				// patch
 				gameObject.transform.SetParent(null, true);
 				callbacks = m_callbacks[_id];

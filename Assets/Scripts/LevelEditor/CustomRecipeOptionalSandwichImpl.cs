@@ -73,7 +73,7 @@ namespace LevelEditor
             node.m_uID = sandwichSO.uID;
             node.m_platingStep =
                 sandwichSO.platingStepSO != null ?
-                PseudoPrefabManager.LoadAsset<PlatingStepData>(sandwichSO.platingStepSO) : null;
+                PseudoPrefabManagerBase.LoadAsset<PlatingStepData>(sandwichSO.platingStepSO) : null;
 
             return node;
         }

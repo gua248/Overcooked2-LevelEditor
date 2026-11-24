@@ -8,8 +8,10 @@ namespace Steamworks
 		public static string GetPersonaName()
 		{
 			return "XXXXXX";
+			// patch
 			//InteropHelp.TestIfAvailableClient();
 			//return InteropHelp.PtrToStringUTF8(NativeMethods.ISteamFriends_GetPersonaName());
+			// patch
 		}
 
 		public static SteamAPICall_t SetPersonaName(string pchPersonaName)

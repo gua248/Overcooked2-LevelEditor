@@ -12,10 +12,10 @@ namespace LevelEditor
     public class Debugger : MonoBehaviour
     {
         [SerializeField] Key debugKeyPickup = Key.Space;
-        [SerializeField] Key debugKeyInteract = Key.G;
-        [SerializeField] Key debugKeyDash = Key.F;
+        [SerializeField] Key debugKeyInteract = Key.H;
+        [SerializeField] Key debugKeyDash = Key.G;
         [SerializeField] Key debugKeyEmote = Key.E;
-        [SerializeField] Key debugKeyShift = Key.H;
+        [SerializeField] Key debugKeyShift = Key.J;
 
         [SerializeField] private FlowControllerBase flowController;
 
@@ -55,7 +55,7 @@ namespace LevelEditor
             //Debug.Log("Debug.OnEnable." + (Application.isPlaying ? "Play" : "Edit"));
             if (!Application.isPlaying)
             {
-                //var audio = PseudoPrefabManager.GetAssetBundle(pseudo.bundleName).LoadAsset<AudioClip>(pseudo.assetPath);
+                //var audio = PseudoPrefabManagerBase.GetAssetBundle(pseudo.bundleName).LoadAsset<AudioClip>(pseudo.assetPath);
                 //audioSource.clip = audio;
                 //audioSource.Play();
                 //Debug.Log(Application.persistentDataPath);

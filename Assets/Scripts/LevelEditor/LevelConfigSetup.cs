@@ -10,11 +10,29 @@ using UnityEngine;
 
 namespace LevelEditor
 {
-    public static class LevelConfigSetup {
+    public static class LevelConfigSetup
+    {
+        private static PseudoPrefabSO configTemplateSO;
+        private static PseudoPrefabSO hordeConfigTemplateSO;
 
-        public static LevelConfigBase SetupConfig(PseudoPrefabSO configTemplateSO, LevelInfoSO config, int playerCount)
+        public static LevelConfigBase SetupConfig(LevelInfoSO config, int playerCount)
         {
-            LevelConfigBase configTemplate = PseudoPrefabManager.LoadAsset<LevelConfigBase>(configTemplateSO);
+            if (configTemplateSO == null || hordeConfigTemplateSO == null)
+            {
+                configTemplateSO = ScriptableObject.CreateInstance<PseudoPrefabSO>();
+                configTemplateSO.name = "LevelConfigTemplateSO";
+                configTemplateSO.prefabName = "LevelConfigTemplate";
+                configTemplateSO.bundleName = "bundle47";
+                configTemplateSO.assetPath = "Assets/Resources/datafile/levelconfigs/overcooked_2/Sushi_1_3_4P.asset";
+                hordeConfigTemplateSO = ScriptableObject.CreateInstance<PseudoPrefabSO>();
+                hordeConfigTemplateSO.name = "HordeLevelConfigTemplateSO";
+                hordeConfigTemplateSO.prefabName = "HordeLevelConfigTemplate";
+                hordeConfigTemplateSO.bundleName = "bundle293";
+                hordeConfigTemplateSO.assetPath = "Assets/downloadablecontent/dlc07/dlc_assets/data/levelconfigs/Battlements_01_4P.asset";
+            }
+            
+            PseudoPrefabSO templateSO = config.levelType == LevelInfoSO.LevelType.Horde ? hordeConfigTemplateSO : configTemplateSO;
+            LevelConfigBase configTemplate = PseudoPrefabManagerBase.LoadAsset<LevelConfigBase>(templateSO);
             configTemplate = ScriptableObject.Instantiate(configTemplate);
             LevelConfigSetupPerPlayerCountSO configPerPlayerCount = GetConfigPerPlayerCount(config, playerCount);
             LevelConfigBase levelConfig;
@@ -152,7 +170,7 @@ namespace LevelEditor
                     {
                         HordeSpawnData spawnData = new HordeSpawnData();
                         spawnData.m_spawnTimeSeconds = j < waveDataSO.spawnTimes.Length ? waveDataSO.spawnTimes[j] : 0;
-                        spawnData.m_prefab = PseudoPrefabManager.LoadAsset(waveDataSO.enemies[j]);
+                        spawnData.m_prefab = PseudoPrefabManagerBase.LoadAsset(waveDataSO.enemies[j]);
                         wave.m_spawns.Add(spawnData);
                     }
                     m_waves.Add(wave);
@@ -173,7 +191,7 @@ namespace LevelEditor
             if (!config.excludeStoryRecipeMatchList)
                 m_includeLists.Add(theRecipeMatchList);
             if (!config.includeRecipeMatchLists.IsEmpty())
-                m_includeLists.AddRange(config.includeRecipeMatchLists.Select(x => PseudoPrefabManager.LoadAsset<RecipeMatchList>(x)));
+                m_includeLists.AddRange(config.includeRecipeMatchLists.Select(x => PseudoPrefabManagerBase.LoadAsset<RecipeMatchList>(x)));
             newRecipeMatchList.m_includeLists = m_includeLists.ToArray();
             newRecipeMatchList.m_cookingSteps = new CookingStepData[0];
 
@@ -243,17 +261,17 @@ namespace LevelEditor
             }[playerCount - 1];
         }
 
-        public static SceneDirectoryData SetupSceneDirectoryData(PseudoPrefabSO configTemplateSO, LevelInfoSO config)
+        public static SceneDirectoryData SetupSceneDirectoryData(LevelInfoSO config)
         {
-            return SetupSceneDirectoryData(configTemplateSO, new LevelInfoSO[] { config });
+            return SetupSceneDirectoryData(new LevelInfoSO[] { config });
         }
 
-        public static SceneDirectoryData SetupSceneDirectoryData(PseudoPrefabSO configTemplateSO, LevelSetInfoSO levelSetInfo)
+        public static SceneDirectoryData SetupSceneDirectoryData(LevelSetInfoSO levelSetInfo)
         {
-            return SetupSceneDirectoryData(configTemplateSO, levelSetInfo.levelInfos);
+            return SetupSceneDirectoryData(levelSetInfo.levelInfos);
         }
 
-        private static SceneDirectoryData SetupSceneDirectoryData(PseudoPrefabSO configTemplateSO, LevelInfoSO[] levelInfos)
+        private static SceneDirectoryData SetupSceneDirectoryData(LevelInfoSO[] levelInfos)
         {
             SceneDirectoryData diyLevelSceneDirectoryData = ScriptableObject.CreateInstance<SceneDirectoryData>();
             diyLevelSceneDirectoryData.name = "DIYLevelSceneDirectory";
@@ -269,7 +287,7 @@ namespace LevelEditor
                 {
                     var sceneVarients = new SceneDirectoryData.PerPlayerCountDirectoryEntry();
                     sceneVarients.PlayerCount = i + 1;
-                    sceneVarients.LevelConfig = SetupConfig(configTemplateSO, levelInfo, i + 1);
+                    sceneVarients.LevelConfig = SetupConfig(levelInfo, i + 1);
                     sceneVarients.SceneName = levelInfo.sceneName;
                     //sceneVarients.SceneName = string.Format("DIYLevel/{0}/{1}", levelSetInfo.levelSetName, levelInfo.sceneName);
                     sceneVarients.Screenshot = levelInfo.screenshot;

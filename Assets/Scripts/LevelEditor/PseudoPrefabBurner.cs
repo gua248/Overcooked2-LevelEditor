@@ -43,7 +43,7 @@ namespace LevelEditor
 
             if (burnerStub.projectileSO != null)
             {
-                GameObject projectile = PseudoPrefabManager.LoadAsset(burnerStub.projectileSO);
+                GameObject projectile = PseudoPrefabManagerBase.LoadAsset(burnerStub.projectileSO);
                 projectileSpawner.m_projectilePrefab = projectile;
             }
         }

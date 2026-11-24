@@ -92,8 +92,8 @@ public abstract class ServerOrderControllerBase
 		m_timerUntilOrder -= num;
 		// patch
 		int minOrderCount = 2;
-        if (PseudoPrefabManager.Instance != null)
-            minOrderCount = PseudoPrefabManager.Instance.stub.levelInfo.minOrderCount;
+        if (PseudoPrefabManagerBase.Instance != null)
+            minOrderCount = (PseudoPrefabManagerBase.Instance as PseudoPrefabManager).stub.levelInfo.minOrderCount;
         if (m_autoProgress && !IsFull() && (m_timerUntilOrder < 0f || m_activeOrders.Count < minOrderCount))
         // patch
         {
@@ -116,8 +116,8 @@ public abstract class ServerOrderControllerBase
 	{
 		// patch
 		int maxOrderCount = m_maxOrdersAllowed;
-		if (PseudoPrefabManager.Instance != null)
-			maxOrderCount = PseudoPrefabManager.Instance.stub.levelInfo.maxOrderCount;
+		if (PseudoPrefabManagerBase.Instance != null)
+			maxOrderCount = (PseudoPrefabManagerBase.Instance as PseudoPrefabManager).stub.levelInfo.maxOrderCount;
         return m_activeOrders.Count >= maxOrderCount;
 		//return m_activeOrders.Count >= m_maxOrdersAllowed;
         // patch

@@ -124,21 +124,21 @@ public static class CreateAssetBundles
     [MenuItem("Tools/Reload Pseudo Assets", false, 10)]
     static void ReloadPseudoAssets()
     {
-        PseudoPrefabManager.Instance.DeInit();
-        PseudoPrefabManager.Instance.Init();
+        PseudoPrefabManagerBase.Instance.DeInit();
+        PseudoPrefabManagerBase.Instance.Init();
     }
 
     [MenuItem("Tools/Toggle Prepare For Building", false, 11)]
     static void TogglePrepareForBuilding()
     {
-        PseudoPrefabManager.Instance.prepareForBuilding = !PseudoPrefabManager.Instance.prepareForBuilding;
-        if (PseudoPrefabManager.Instance.prepareForBuilding)
+        PseudoPrefabManagerBase.Instance.prepareForBuilding = !PseudoPrefabManagerBase.Instance.prepareForBuilding;
+        if (PseudoPrefabManagerBase.Instance.prepareForBuilding)
         {
-            PseudoPrefabManager.Instance.DeInit();
+            PseudoPrefabManagerBase.Instance.DeInit();
         }
         else
         {
-            PseudoPrefabManager.Instance.Init();
+            PseudoPrefabManagerBase.Instance.Init();
         }
     }
 }

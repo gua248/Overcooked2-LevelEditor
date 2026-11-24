@@ -36,9 +36,6 @@ namespace LevelEditorStub
 
         [SerializeField] public GameObject KillPlaneGO;
 
-        [PseudoPrefabSOCategory("ConfigTemplate")]
-        [SerializeField] public PseudoPrefabSO configTemplateSO;
-
         [SerializeField] public PseudoPrefabSO hordeModeUISO;
         [SerializeField] public PseudoPrefabSO hordeWaveNumberUISO;
 

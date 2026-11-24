@@ -108,7 +108,7 @@ public class LevelInfoSOEditor : Editor
             PseudoPrefabSO theRecipeMatchListSO = ScriptableObject.CreateInstance<PseudoPrefabSO>();
             theRecipeMatchListSO.bundleName = "bundle18";
             theRecipeMatchListSO.assetPath = "Assets/data/recipedata/TheRecipeMatchList.asset";
-            RecipeMatchList recipeMatchList = PseudoPrefabManager.LoadAsset<RecipeMatchList>(theRecipeMatchListSO);
+            RecipeMatchList recipeMatchList = PseudoPrefabManagerBase.LoadAsset<RecipeMatchList>(theRecipeMatchListSO);
             foreach (OrderDefinitionNode orderDefinitionNode in recipeMatchList.m_recipes)
                 if (orderDefinitionNode is IngredientOrderNode || orderDefinitionNode is ItemOrderNode)
                     allOrderDefinitionNodes.Add(orderDefinitionNode);
@@ -118,7 +118,7 @@ public class LevelInfoSOEditor : Editor
         {
             foreach (PseudoPrefabSO matchListSO in levelInfo.includeRecipeMatchLists)
             {
-                RecipeMatchList recipeMatchList = PseudoPrefabManager.LoadAsset<RecipeMatchList>(matchListSO);
+                RecipeMatchList recipeMatchList = PseudoPrefabManagerBase.LoadAsset<RecipeMatchList>(matchListSO);
                 foreach (OrderDefinitionNode orderDefinitionNode in recipeMatchList.m_recipes)
                     if (orderDefinitionNode is IngredientOrderNode || orderDefinitionNode is ItemOrderNode)
                         allOrderDefinitionNodes.Add(orderDefinitionNode);

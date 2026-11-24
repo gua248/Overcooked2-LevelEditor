@@ -12,10 +12,10 @@ namespace LevelEditor
         {
             base.Setup();
             SetupCustomCounterStub counterStub = (SetupCustomCounterStub)stub;
-            GameObject progressUIPrefab = counterStub.progressUIPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(counterStub.progressUIPrefabSO);
-            GameObject fireEffectPrefab = counterStub.fireEffectPrefabSO == null ? null : PseudoPrefabManager.LoadAsset(counterStub.fireEffectPrefabSO);
-            GameObject chopPFX = counterStub.chopPFXSO == null ? null : PseudoPrefabManager.LoadAsset(counterStub.chopPFXSO);
-            GameObject tutorialIconUI = counterStub.tutorialIconUISO == null ? null : PseudoPrefabManager.LoadAsset(counterStub.tutorialIconUISO);
+            GameObject progressUIPrefab = counterStub.progressUIPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(counterStub.progressUIPrefabSO);
+            GameObject fireEffectPrefab = counterStub.fireEffectPrefabSO == null ? null : PseudoPrefabManagerBase.LoadAsset(counterStub.fireEffectPrefabSO);
+            GameObject chopPFX = counterStub.chopPFXSO == null ? null : PseudoPrefabManagerBase.LoadAsset(counterStub.chopPFXSO);
+            GameObject tutorialIconUI = counterStub.tutorialIconUISO == null ? null : PseudoPrefabManagerBase.LoadAsset(counterStub.tutorialIconUISO);
 
             Flammable flammable = GetComponent<Flammable>();
             Workstation workstation = GetComponent<Workstation>();

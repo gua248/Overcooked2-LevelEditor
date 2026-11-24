@@ -22,7 +22,7 @@ namespace LevelEditor
 
             if (terminalStub.joystickMatSO != null)
             {
-                Material material = PseudoPrefabManager.LoadAsset<Material>(terminalStub.joystickMatSO);
+                Material material = PseudoPrefabManagerBase.LoadAsset<Material>(terminalStub.joystickMatSO);
                 TerminalCosmeticDecisions terminalCosmeticDecisions = childGameObject.GetComponent<TerminalCosmeticDecisions>();
                 if (terminalCosmeticDecisions != null)
                 {

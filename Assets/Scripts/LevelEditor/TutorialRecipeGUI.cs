@@ -19,7 +19,7 @@ namespace LevelEditor
         private void Awake()
         {
             stub = GetComponent<TutorialRecipeGUIStub>();
-            recipeUIPrefab = PseudoPrefabManager.LoadAsset(stub.recipeUIPrefabSO);
+            recipeUIPrefab = PseudoPrefabManagerBase.LoadAsset(stub.recipeUIPrefabSO);
             animator = GetComponent<Animator>();
             Mailbox.Client.RegisterForMessageType(MessageType.GameState, new OrderedMessageReceivedCallback(OnGameStateChanged));
         }

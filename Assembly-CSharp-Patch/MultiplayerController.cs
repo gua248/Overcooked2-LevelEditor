@@ -614,7 +614,7 @@ public class MultiplayerController : Manager
 		m_bSyncActive = true;
 
         // patch
-		PseudoPrefabManager.SetupAfterStartSynchronisingAllPseudoPrefabs();
+		PseudoPrefabManagerBase.SetupAfterStartSynchronisingAllPseudoPrefabs();
         // patch
     }
 

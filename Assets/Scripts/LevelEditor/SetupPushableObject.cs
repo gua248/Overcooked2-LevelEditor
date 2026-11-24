@@ -13,7 +13,7 @@ namespace LevelEditor
         {
             base.Setup();
             SetupPushableObjectStub setupPushableObjectStub = (SetupPushableObjectStub)stub;
-            GameObject prefab = PseudoPrefabManager.LoadAsset(setupPushableObjectStub.iconPrefabSO);
+            GameObject prefab = PseudoPrefabManagerBase.LoadAsset(setupPushableObjectStub.iconPrefabSO);
             ContextualInteractHoverIcon icon = gameObject.GetComponent<ContextualInteractHoverIcon>();
             typeof(ButtonHoverIcon).GetField("m_iconPrefab", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(icon, prefab);
         }
