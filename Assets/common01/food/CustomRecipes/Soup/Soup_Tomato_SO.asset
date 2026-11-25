@@ -11,18 +11,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83fb008bcc8e793429b02c178c430815, type: 3}
   m_Name: Soup_Tomato_SO
   m_EditorClassIdentifier: 
-  compositionSOs:
-  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
-  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
-  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
-  cookingStepSO: {fileID: 11400000, guid: 8687a65ff3d0dd94c91818e822af0aa4, type: 2}
-  cookingStepIconSO: {fileID: 11400000, guid: 67d4429d9a2417746ab9ce083330f8ad, type: 2}
-  cookingStepIcon: {fileID: 0}
+  type: 2
+  recipeName: Soup_Tomato
+  uID: 9990001
+  score: 60
   platingStepSO: {fileID: 11400000, guid: 02b04fdf6fef0e944870fd5e06375ed1, type: 2}
   modelSO: {fileID: 0}
   model: {fileID: 1600903889237444, guid: 0e41004a37c1d1d45b392c04bf9f71eb, type: 2}
   iconSO: {fileID: 0}
   icon: {fileID: 21300000, guid: 1ad3d13baae257c4481a6fc332bac095, type: 3}
-  recipeName: Soup_Tomato
-  uID: 9990001
-  score: 60
+  compositionSOs:
+  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
+  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
+  - {fileID: 11400000, guid: 8a928e5055585f34c89f8535c40fea3f, type: 2}
+  optionalSOs: []
+  cookingStepSO: {fileID: 11400000, guid: 8687a65ff3d0dd94c91818e822af0aa4, type: 2}
+  cookingStepIconSO: {fileID: 11400000, guid: 67d4429d9a2417746ab9ce083330f8ad, type: 2}
+  cookingStepIcon: {fileID: 0}
+  cookingProgress: 1
+  mixingIconSO: {fileID: 0}
+  mixingIcon: {fileID: 0}
+  mixingProgress: 0

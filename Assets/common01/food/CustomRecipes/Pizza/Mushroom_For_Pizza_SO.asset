@@ -11,16 +11,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83fb008bcc8e793429b02c178c430815, type: 3}
   m_Name: Mushroom_For_Pizza_SO
   m_EditorClassIdentifier: 
-  compositionSOs:
-  - {fileID: 11400000, guid: 2b710142f4f6a0a4f8ad21e3170ad9b3, type: 2}
-  cookingStepSO: {fileID: 0}
-  cookingStepIconSO: {fileID: 0}
-  cookingStepIcon: {fileID: 0}
+  type: 1
+  recipeName: Mushroom_For_Pizza
+  uID: 9990300
+  score: 0
   platingStepSO: {fileID: 11400000, guid: 02b04fdf6fef0e944870fd5e06375ed1, type: 2}
   modelSO: {fileID: 0}
   model: {fileID: 1125647253530106, guid: e667b4feb6a971a4a87012b712e04f13, type: 2}
   iconSO: {fileID: 0}
   icon: {fileID: 0}
-  recipeName: Mushroom_For_Pizza
-  uID: 9990300
-  score: 0
+  compositionSOs:
+  - {fileID: 11400000, guid: 2b710142f4f6a0a4f8ad21e3170ad9b3, type: 2}
+  optionalSOs: []
+  cookingStepSO: {fileID: 0}
+  cookingStepIconSO: {fileID: 0}
+  cookingStepIcon: {fileID: 0}
+  cookingProgress: 0
+  mixingIconSO: {fileID: 0}
+  mixingIcon: {fileID: 0}
+  mixingProgress: 0

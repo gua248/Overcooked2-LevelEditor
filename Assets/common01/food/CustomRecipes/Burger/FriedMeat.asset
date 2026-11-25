@@ -11,16 +11,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83fb008bcc8e793429b02c178c430815, type: 3}
   m_Name: FriedMeat
   m_EditorClassIdentifier: 
-  compositionSOs:
-  - {fileID: 11400000, guid: c14c19bf0f3fa884bb60dee315a91b18, type: 2}
-  cookingStepSO: {fileID: 11400000, guid: 48502c8d89d4ee64fb284f1665a4df43, type: 2}
-  cookingStepIconSO: {fileID: 11400000, guid: 9c68f4c54ac67974bb061643da368185, type: 2}
-  cookingStepIcon: {fileID: 0}
+  type: 2
+  recipeName: FriedMeat
+  uID: 0
+  score: 0
   platingStepSO: {fileID: 0}
   modelSO: {fileID: 11400000, guid: b65af1b8a1e4f2a4d82417a5981a1fbb, type: 2}
   model: {fileID: 0}
   iconSO: {fileID: 0}
   icon: {fileID: 0}
-  recipeName: FriedMeat
-  uID: 0
-  score: 0
+  compositionSOs:
+  - {fileID: 11400000, guid: c14c19bf0f3fa884bb60dee315a91b18, type: 2}
+  optionalSOs: []
+  cookingStepSO: {fileID: 11400000, guid: 48502c8d89d4ee64fb284f1665a4df43, type: 2}
+  cookingStepIconSO: {fileID: 11400000, guid: 9c68f4c54ac67974bb061643da368185, type: 2}
+  cookingStepIcon: {fileID: 0}
+  cookingProgress: 1
+  mixingIconSO: {fileID: 0}
+  mixingIcon: {fileID: 0}
+  mixingProgress: 0
