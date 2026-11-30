@@ -17,6 +17,7 @@ namespace LevelEditorStub
         [SerializeField] public string uid;
 		[SerializeField] public string version;
         [SerializeField] public LevelInfoSO[] levelInfos;
+        [SerializeField] public WorldMapInfoSO worldMapInfo;
 
         [SerializeField, HideInInspector]
         private string lastVersion;

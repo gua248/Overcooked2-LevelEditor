@@ -8,6 +8,7 @@ namespace LevelEditorStub
     public class WorldMapInfoSO : ScriptableObject
     {
         [SerializeField] public LevelSetInfoSO levelSetInfo;
+        [SerializeField] public string sceneName;
 
         [Header("Audio Settings")]
         [PseudoPrefabSOCategory("Music")]

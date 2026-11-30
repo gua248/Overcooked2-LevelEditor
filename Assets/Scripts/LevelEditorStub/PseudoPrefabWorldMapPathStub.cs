@@ -6,7 +6,9 @@ namespace LevelEditorStub
 {
     public class PseudoPrefabWorldMapPathStub : PseudoPrefabStub
     {
+        [PseudoPrefabSOCategory("WorldMapPathMesh")]
         [SerializeField] public PseudoPrefabSO meshSO;
+        [PseudoPrefabSOCategory("WorldMapPathMaterial")]
         [SerializeField] public PseudoPrefabSO matSO;
         [SerializeField] public PseudoPrefabWorldMapNodeStub[] mapNodes;
     }

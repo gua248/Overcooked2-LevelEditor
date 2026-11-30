@@ -1,6 +1,7 @@
 ﻿using LevelEditorStub;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
@@ -18,16 +19,38 @@ namespace LevelEditor
         {
             PseudoPrefabWorldMapNodeStub nodeStub = (PseudoPrefabWorldMapNodeStub)stub;
             childGameObject.GetComponent<LevelPortalMapNode>().m_levelIndex = nodeStub.levelIndex;
+            WorldMapPseudoPrefabManager manager = PseudoPrefabManagerBase.Instance as WorldMapPseudoPrefabManager;
+            if (manager != null && 
+                manager.stub.worldMapInfo.levelSetInfo.levelInfos[nodeStub.levelIndex].levelType == LevelInfoSO.LevelType.Horde)
+            {
+                Material defaultMat = PseudoPrefabManagerBase.LoadAsset<Material>(nodeStub.defaultMatSO);
+                Mesh defaultMesh = PseudoPrefabManagerBase.LoadAsset<Mesh>(nodeStub.defaultMeshSO);
+                FlagHandler flagHandler = childGameObject.transform.Find("MapFlag").GetComponent<FlagHandler>();
+                typeof(FlagHandler)
+                    .GetField("m_unCompleteMesh", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(flagHandler, defaultMesh);
+                Mesh[] m_completeMeshs = (Mesh[])typeof(FlagHandler)
+                    .GetField("m_completeMeshs", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(flagHandler);
+                typeof(FlagHandler)
+                    .GetField("m_completeMeshs", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(flagHandler, m_completeMeshs.Take(4).ToArray());
+                Transform flag = childGameObject.transform.Find("MapFlag/Skyscraper_A/Mesh");
+                flag.GetComponent<MeshFilter>().sharedMesh = defaultMesh;
+                flag.GetComponent<MeshRenderer>().sharedMaterial = defaultMat;
+            }
         }
 
         public override void LateSetup()
         {
             if (PseudoPrefabManagerBase.Instance.GameEditState == GameEditState.Game)
             {
-                GridAutoParenting gridAutoParenting = childGameObject.GetComponent<GridAutoParenting>();
-                typeof(GridAutoParenting)
-                    .GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(gridAutoParenting, null);
+                foreach (GridAutoParenting gridAutoParenting in childGameObject.GetComponentsInChildren<GridAutoParenting>())
+                {
+                    typeof(GridAutoParenting)
+                        .GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(gridAutoParenting, null);
+                }
             }
         }
     }
