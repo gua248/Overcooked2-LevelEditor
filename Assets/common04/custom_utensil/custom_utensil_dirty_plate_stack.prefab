@@ -138,7 +138,7 @@ MonoBehaviour:
     m_useGravity: 1
     m_interpolation: 0
     m_collisionDetectionMode: 0
-    m_constraints: 0
+    m_constraints: 80
   m_groundCastParams:
     m_coliderOverride: 0
     m_collider: {fileID: 0}
