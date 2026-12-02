@@ -28,6 +28,18 @@ namespace LevelEditorStub
 
         [SerializeField] public GameObject MapMusicGO;
 
+        [Header("Default World Map")]
+        [SerializeField] public bool useDefault = false;
+        [SerializeField] public GameObject tileGroupNorth;
+        [SerializeField] public GameObject tileGroupSouth;
+        [SerializeField] public GameObject tileGroupWest;
+        [SerializeField] public GameObject tileGroupEast;
+        [SerializeField] public GameObject pathGroupNorth;
+        [SerializeField] public GameObject pathGroupNorthEnd;
+        [SerializeField] public GameObject pathGroupSouth;
+        [SerializeField] public GameObject pathGroupSouthEnd;
+        [SerializeField] public GameObject pathGroupWest;
+
         private void Awake()
         {
             // entry for bepinex plugin patch

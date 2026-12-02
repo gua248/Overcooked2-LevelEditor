@@ -20,6 +20,7 @@ namespace LevelEditor
             typeof(WorldMapCamera)
                 .GetField("m_avatar", BindingFlags.Instance | BindingFlags.NonPublic)
                 .SetValue(worldMapCamera, childGameObject);
+            childGameObject.GetComponent<MapAvatarControls>().m_bStartOnFirstNode = false;
         }
 
         public override void Cleanup()

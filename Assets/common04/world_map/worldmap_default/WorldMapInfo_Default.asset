@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86dff31129045b34c9635e2c2a8f8c61, type: 3}
+  m_Name: WorldMapInfo_Default
+  m_EditorClassIdentifier: 
+  levelSetInfo: {fileID: 11400000, guid: 681cb0231a3326146999f40ee0e93e04, type: 2}
+  sceneName: worldmap_default
+  mapMusicSO: {fileID: 11400000, guid: 2640092a239edb149a4402b2ebc23791, type: 2}
+  mapMusic: {fileID: 0}
+  audioDirectorySOs:
+  - {fileID: 11400000, guid: 19922e9a5fe2a1447a090c5338e48ca3, type: 2}
+  - {fileID: 11400000, guid: 5e4c5b9e53ea39945b4223389aebdfd0, type: 2}
+  - {fileID: 11400000, guid: d771e354c26adbc48a6799eada36f284, type: 2}
+  dependencies:
+  - bundle47
