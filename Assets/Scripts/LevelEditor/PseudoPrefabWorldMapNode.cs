@@ -1,4 +1,5 @@
-﻿using LevelEditorStub;
+﻿using GameModes.Horde;
+using LevelEditorStub;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,8 +21,9 @@ namespace LevelEditor
             PseudoPrefabWorldMapNodeStub nodeStub = (PseudoPrefabWorldMapNodeStub)stub;
             childGameObject.GetComponent<LevelPortalMapNode>().m_levelIndex = nodeStub.levelIndex;
             WorldMapPseudoPrefabManager manager = PseudoPrefabManagerBase.Instance as WorldMapPseudoPrefabManager;
-            if (manager != null && 
-                manager.stub.worldMapInfo.levelSetInfo.levelInfos[nodeStub.levelIndex].levelType == LevelInfoSO.LevelType.Horde)
+            SceneDirectoryData sceneDirectoryData = manager.stub.FlowManagerGO.GetComponent<WorldMapFlowController>().GetSceneDirectory();
+            if (sceneDirectoryData != null &&
+                sceneDirectoryData.Scenes[nodeStub.levelIndex].SceneVarients[0].LevelConfig is HordeLevelConfig)
             {
                 Material defaultMat = PseudoPrefabManagerBase.LoadAsset<Material>(nodeStub.defaultMatSO);
                 Mesh defaultMesh = PseudoPrefabManagerBase.LoadAsset<Mesh>(nodeStub.defaultMeshSO);
