@@ -78,18 +78,15 @@ Shader "LevelEditor/OC2_gloss_d_e_hl"
                               * (1.0 + fd90MinusOne * Pow5OC2(1.0 - nv)) * nlRaw;
             float3 direct = gi.light.color * (diffuseColor * diffuseTerm + fresnel * specularTerm);
 
-            float grazing = saturate(1.0 - oneMinusReflectivity + s.Smoothness);
-            float3 indirectFresnel = lerp(specularColor, float3(grazing,grazing,grazing), Pow5OC2(1.0 - nv));
-            float surfaceReduction = 1.0 - 0.28 * roughness * perceptualRoughness;
-            float3 reflection = gi.indirect.specular * indirectFresnel * surfaceReduction;
             // Surface compiler adds emission once in ForwardBase.
-            return half4(direct + reflection, s.Alpha);
+            return half4(direct, s.Alpha);
         }
         void LightingOC2_GI(SurfaceOutputStandard s, UnityGIInput data, inout UnityGI gi)
         {
-            // Unity handles probe HDR decoding, box projection and blending.
-            LightingStandard_GI(s, data, gi);
-            gi.indirect.diffuse = 0;
+            UNITY_INITIALIZE_OUTPUT(UnityGI, gi);
+
+            gi.light = data.light;
+            gi.light.color *= data.atten;
         }
         void surf(Input IN, inout SurfaceOutputStandard o)
         {
