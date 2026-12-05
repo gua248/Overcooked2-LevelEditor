@@ -6,6 +6,7 @@ using Team17.Online;
 using Team17.Online.Multiplayer.Messaging;
 using UnityEngine;
 using System.Reflection;
+using UnityEngine.UI;
 
 namespace LevelEditor
 {
@@ -27,6 +28,12 @@ namespace LevelEditor
         private void OnDestroy()
         {
             Mailbox.Client.UnregisterForMessageType(MessageType.GameState, new OrderedMessageReceivedCallback(OnGameStateChanged));
+
+            if (T17InGameFlow.Instance != null)
+            {
+                T17InGameFlow.Instance.UnRegisterOnPauseMenuVisibilityChanged(
+                    new BaseMenuBehaviour.BaseMenuBehaviourEvent(OnPauseMenuVisibilityChange));
+            }
         }
 
         private void OnGameStateChanged(IOnlineMultiplayerSessionUserId sessionUserId, Serialisable message)
@@ -63,7 +70,23 @@ namespace LevelEditor
 
             uiController.ShouldFollow = false;
             widgets.Add(uiController);
+
+            if (T17InGameFlow.Instance != null)
+            {
+                T17InGameFlow.Instance.RegisterOnPauseMenuVisibilityChanged(
+                    new BaseMenuBehaviour.BaseMenuBehaviourEvent(OnPauseMenuVisibilityChange));
+            }
+
             return uiController;
+        }
+
+        protected void OnPauseMenuVisibilityChange(BaseMenuBehaviour _menu)
+        {
+            Image[] array = base.gameObject.RequestComponentsRecursive<Image>();
+            for (int i = 0; i < array.Length; i++)
+            {
+                array[i].enabled = !_menu.isActiveAndEnabled;
+            }
         }
     }
 }
