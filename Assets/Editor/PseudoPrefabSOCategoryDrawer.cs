@@ -9,6 +9,13 @@ public class CategoryDrawer : PropertyDrawer
     public override void OnGUI(
         Rect position, SerializedProperty property, GUIContent label)
     {
+        SerializedObject serializedObject = property.serializedObject;
+
+        bool isDeleteCommand =
+            Event.current.type == EventType.ExecuteCommand &&
+            (Event.current.commandName == "Delete" ||
+             Event.current.commandName == "SoftDelete");
+
         System.Type objectType = fieldInfo.FieldType;
 
         if (objectType.IsArray)
@@ -132,9 +139,17 @@ public class CategoryDrawer : PropertyDrawer
                     property.objectReferenceValue = value;
 
         EditorGUI.showMixedValue = previousMixedValue;
-
         EditorGUI.indentLevel = previousIndent;
+
         EditorGUI.EndProperty();
+
+        // EndProperty 内可能执行数组元素删除。
+        // 删除命令被处理后，结束整轮 GUI，避免外层继续访问失效的属性。
+        if (isDeleteCommand && Event.current.type == EventType.Used)
+        {
+            serializedObject.ApplyModifiedProperties();
+            GUIUtility.ExitGUI();
+        }
     }
 
     private static bool Accepts(Object asset, string[] categories)
