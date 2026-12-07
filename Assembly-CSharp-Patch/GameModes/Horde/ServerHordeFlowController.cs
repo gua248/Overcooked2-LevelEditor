@@ -1,3 +1,4 @@
+using LevelEditorStub;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -259,6 +260,13 @@ namespace GameModes.Horde
 					GameObject obj = NetworkUtils.ServerSpawnPrefab(target.gameObject, spawn.m_prefab, position, dir);
 					ServerHordeEnemy serverHordeEnemy = obj.RequireComponent<ServerHordeEnemy>();
 					serverHordeEnemy.Setup(this, target);
+					// patch
+					HordeWavePatchHelper helper1 = GetComponent<HordeWavePatchHelper>();
+					if (helper1 != null)
+					{
+						helper1.enemyWaveDict.SafeAdd(obj, m_waveIndex);
+					}
+					// patch
 					HordeFlowMessage.Spawn(ref m_message, targetIndex, serverHordeEnemy.gameObject);
 					SendServerEvent(m_message);
 					m_enemies[targetIndex] = serverHordeEnemy;
@@ -267,7 +275,18 @@ namespace GameModes.Horde
 					SendServerEvent(m_message);
 					m_entries[targetIndex] = randomElement;
 				}
-				while (AnyAlive())
+				// patch
+				double time = this.m_waveTime;
+				int interval = 0;
+				HordeWavePatchHelper helper = GetComponent<HordeWavePatchHelper>();
+				if (m_waveIndex != waves.Count -1 &&
+					helper != null &&
+					helper.waveIntervalLimits != null &&
+					helper.waveIntervalLimits.Length > m_waveIndex)
+					interval = helper.waveIntervalLimits[m_waveIndex];
+				while (AnyAlive() && (interval == 0 || m_waveTime - time < interval))
+				//while (AnyAlive())
+				// patch
 				{
 					yield return null;
 				}
@@ -339,7 +358,16 @@ namespace GameModes.Horde
 				m_onMoneyChanged(m_score.GetTotalMoney());
 				if (!flag)
 				{
-					m_entries[num] = m_levelConfig.m_waves[m_waveIndex].m_recipes.m_recipes.GetRandomElement();
+					// patch
+					int index = m_waveIndex;
+					HordeWavePatchHelper helper1 = GetComponent<HordeWavePatchHelper>();
+					if (helper1 != null && helper1.enemyWaveDict.ContainsKey(serverHordeEnemy.gameObject))
+					{
+						index = helper1.enemyWaveDict[serverHordeEnemy.gameObject];
+					}
+					m_entries[num] = m_levelConfig.m_waves[index].m_recipes.m_recipes.GetRandomElement();
+					//m_entries[num] = m_levelConfig.m_waves[m_waveIndex].m_recipes.m_recipes.GetRandomElement();
+					// patch
 					HordeFlowMessage.EntryAdded(ref m_message, num, m_entries[num]);
 					SendServerEvent(m_message);
 				}
