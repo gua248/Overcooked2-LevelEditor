@@ -38,8 +38,13 @@ namespace LevelEditor
                 Material material = PseudoPrefabManagerBase.LoadAsset<Material>(pseudoParticleSystemStub.materialSO);
                 psr.sharedMaterial = material;
             }
-            gameObject.SetActive(false);
-            gameObject.SetActive(true);
+
+            // restart to apply the mesh
+            if (pseudoParticleSystemStub.meshSO != null)
+            {
+                gameObject.SetActive(false);
+                gameObject.SetActive(true);
+            }
         }
 
         public override void Clear()
