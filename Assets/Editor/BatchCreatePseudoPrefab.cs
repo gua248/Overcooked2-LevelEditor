@@ -1,17 +1,33 @@
 ﻿using LevelEditor;
 using LevelEditorStub;
-using Steamworks;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-
 public class BatchCreatePseudoPrefab
 {
+    public enum PseudoPrefabType
+    {
+        None = 0,
+        WorldMapDressing,
+    }
+
     [MenuItem("Assets/Batch Create PseudoPrefab", false, 200)]
-    public static void CreateSOs()
+    public static void CreatePseudoPrefab()
+    {
+        CreateSOs(PseudoPrefabType.None);
+    }
+
+    [MenuItem("Assets/Batch Create PseudoPrefab WorldMapDressing", false, 200)]
+    public static void CreatePseudoPrefabWorldMapDressing()
+    {
+        CreateSOs(PseudoPrefabType.WorldMapDressing);
+    }
+
+    public static void CreateSOs(PseudoPrefabType type)
     {
         string outAssetPath = AssetDatabase.GetAssetPath(Selection.activeObject);
         if (!AssetDatabase.IsValidFolder(outAssetPath))
@@ -76,15 +92,21 @@ public class BatchCreatePseudoPrefab
 
             // 5. 在内存中创建一个【临时】游戏物体（不显示在场景中，避免弄乱 Hierarchy）
             GameObject prefab = new GameObject(nameWithoutExt);
-            PseudoPrefabStub stub = prefab.AddComponent<PseudoPrefabStub>();
+            Type prefabStubType =
+                type == PseudoPrefabType.WorldMapDressing ? typeof(PseudoPrefabWorldMapDressingStub) :
+                typeof(PseudoPrefabStub);
+            Type prefabType =
+                type == PseudoPrefabType.WorldMapDressing ? typeof(PseudoPrefabWorldMapDressing) :
+                typeof(PseudoPrefab);
+            PseudoPrefabStub stub = prefab.AddComponent(prefabStubType) as PseudoPrefabStub;
             stub.pseudoPrefabSO = soInstance;
-            prefab.AddComponent<PseudoPrefab>();
+            prefab.AddComponent(prefabType);
 
             string prefabSavePath = Path.Combine(prefabPath, nameWithoutExt + ".prefab").Replace("\\", "/");
 
             // 9. 核心：将这个配置好的游戏物体直接存为硬盘上的 Prefab
             PrefabUtility.CreatePrefab(prefabSavePath, prefab);
-            Object.DestroyImmediate(prefab);
+            UnityEngine.Object.DestroyImmediate(prefab);
 
             count++;
         }
