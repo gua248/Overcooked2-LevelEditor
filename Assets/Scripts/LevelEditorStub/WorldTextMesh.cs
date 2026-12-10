@@ -9,8 +9,8 @@ namespace LevelEditorStub
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public class WorldTextMesh : MonoBehaviour
     {
-        [Tooltip("0-9 and -. Use * for the bone icon.")]
-        public string text = "*1-1";
+        [Tooltip("0-9 and -. Use * for the bone icon and ! for the bread icon.")]
+        public string text = "*!1-1";
 
         [Tooltip("Height of a digit quad, in local units.")]
         [Range(0.01f, 10f)]
@@ -62,6 +62,7 @@ namespace LevelEditorStub
                 case '9': glyph = new Glyph(2274, 978, 504, 560); return true;
                 case '-': glyph = new Glyph(162, 1797, 258, 145, 0.25f); return true;
                 case '*': glyph = new Glyph(591, 1553, 905, 472, 0.85f); return true;
+                case '!': glyph = new Glyph(2854, 1560, 437, 448, 1.1f); return true;
                 default: glyph = default(Glyph); return false;
             }
         }
@@ -131,7 +132,7 @@ namespace LevelEditorStub
                 glyphs.Add(glyph);
             }
             if (hasUnsupportedCharacters)
-                Debug.LogWarning("WorldTextMesh: skipped unsupported characters; use 0-9, - or *.", this);
+                Debug.LogWarning("WorldTextMesh: skipped unsupported characters; use 0-9, -, * or !.", this);
 
             float totalWidth = 0f;
             for (int i = 0; i < glyphs.Count; i++)

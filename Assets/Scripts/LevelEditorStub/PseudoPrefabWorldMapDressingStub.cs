@@ -6,5 +6,7 @@ namespace LevelEditorStub
 {
     public class PseudoPrefabWorldMapDressingStub : PseudoPrefabStub
     {
+        [PseudoPrefabSOCategory("WorldMapDressingMaterial")]
+        [SerializeField] public PseudoPrefabSO replaceMatSO;
     }
 }

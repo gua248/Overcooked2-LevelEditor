@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace LevelEditor
 {
@@ -17,9 +18,18 @@ namespace LevelEditor
 
         public override void Setup()
         {
+            PseudoPrefabWorldMapDressingStub dressingStub = (PseudoPrefabWorldMapDressingStub)stub;
+
             DestroyImmediate(childGameObject.RequestComponentRecursive<GridAutoParenting>());
             DestroyImmediate(childGameObject.RequestComponentRecursive<WorldMapTileFlip>());
             DestroyImmediate(childGameObject.RequestComponentRecursive<WorldMapSceneryOptimizer>());
+
+            Renderer renderer = childGameObject.RequestComponentRecursive<Renderer>();
+            if (dressingStub.replaceMatSO != null && renderer != null)
+            {
+                Material material = PseudoPrefabManagerBase.LoadAsset<Material>(dressingStub.replaceMatSO);
+                renderer.sharedMaterial = material;
+            }
 
             SpecificPseudoPrefabTag specificPseudoPrefabTag = GetComponent<SpecificPseudoPrefabTag>();
             if (specificPseudoPrefabTag != null && !string.IsNullOrEmpty(specificPseudoPrefabTag.prefabTag))
@@ -50,7 +60,7 @@ namespace LevelEditor
                             pseudoPrefabSO.bundleName = "bundle33";
                             pseudoPrefabSO.assetPath = "Assets/models/map/meshes/materials/mat_map_space_plants_02.mat";
                             Material material = PseudoPrefabManagerBase.LoadAsset<Material>(pseudoPrefabSO);
-                            childGameObject.RequestComponentRecursive<Renderer>().sharedMaterial = material;
+                            renderer.sharedMaterial = material;
                             break;
                         }
                     case "map_space_plants_02":
@@ -60,7 +70,7 @@ namespace LevelEditor
                             pseudoPrefabSO.bundleName = "bundle33";
                             pseudoPrefabSO.assetPath = "Assets/models/map/meshes/materials/mat_map_space_plants_01.mat";
                             Material material = PseudoPrefabManagerBase.LoadAsset<Material>(pseudoPrefabSO);
-                            childGameObject.RequestComponentRecursive<Renderer>().sharedMaterial = material;
+                            renderer.sharedMaterial = material;
                             break;
                         }
 
@@ -81,6 +91,36 @@ namespace LevelEditor
                             if (animator == null)
                                 animator = childGameObject.AddComponent<Animator>();
                             animator.runtimeAnimatorController = controller;
+                            break;
+                        }
+
+                    case "p_dlc5_map_fog":
+                        {
+                            renderer.receiveShadows = false;
+                            renderer.shadowCastingMode = ShadowCastingMode.Off;
+                            break;
+                        }
+
+                    case "p_dlc5_map_citybuilding_01":
+                        {
+                            Material[] materials = GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs
+                                .Select(x => PseudoPrefabManagerBase.LoadAsset<Material>(x)).ToArray();
+                            Renderer[] renderers = childGameObject.RequestComponentsRecursive<Renderer>();
+                            renderers[1].sharedMaterials = new Material[] { materials[0], materials[2] };
+                            renderers[2].sharedMaterials = new Material[] { materials[0], materials[1] };
+                            renderers[3].sharedMaterials = new Material[] { materials[3], renderers[3].sharedMaterials[1] };
+                            renderers[4].sharedMaterials = new Material[] { materials[3], renderers[4].sharedMaterials[1] };
+                            renderers[5].sharedMaterials = new Material[] { materials[0], materials[1] };
+                            renderers[7].sharedMaterials = new Material[] { materials[3], renderers[7].sharedMaterials[1] };
+                            renderers[8].sharedMaterials = new Material[] { materials[3], renderers[8].sharedMaterials[1] };
+                            break;
+                        }
+
+                    case "p_dlc07_map_bread_path_02":
+                        {
+                            Transform path = childGameObject.transform.Find("Scenery_Optimizer/Mesh/WalkingBread_Walking_Map_01 (1)/Path");
+                            path.Find("m_breadMap_01").gameObject.SetActive(true);
+                            path.Find("m_breadMap_02").gameObject.SetActive(false);
                             break;
                         }
 
