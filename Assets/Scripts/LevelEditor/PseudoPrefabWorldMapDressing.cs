@@ -124,6 +124,17 @@ namespace LevelEditor
                             break;
                         }
 
+                    case "p_dlc08_map_citybuilding_01":
+                        {
+                            Material[] materials = GetComponent<PseudoPrefabSOArray>().pseudoPrefabSOs
+                                .Select(x => PseudoPrefabManagerBase.LoadAsset<Material>(x)).ToArray();
+                            Renderer[] renderers = childGameObject.RequestComponentsRecursive<Renderer>();
+                            renderers[1].sharedMaterials = new Material[] { renderers[1].sharedMaterials[0], materials[0] };
+                            renderers[2].sharedMaterials = new Material[] { materials[0], materials[1] };
+                            renderers[5].sharedMaterials = new Material[] { materials[0], materials[1] };
+                            break;
+                        }
+
                     default:
                         break;
                 }
