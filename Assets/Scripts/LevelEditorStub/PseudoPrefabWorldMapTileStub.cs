@@ -16,6 +16,8 @@ namespace LevelEditorStub
             Land,
             Water,
             Sky,
+            Snow,
+            Horde,
         }
     }
 }

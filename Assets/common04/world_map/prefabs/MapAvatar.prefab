@@ -54,6 +54,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pseudoPrefabSO: {fileID: 11400000, guid: cda308466465f0741be0016bf9188f52, type: 2}
   cameraGO: {fileID: 0}
+  hordeTrailSO: {fileID: 11400000, guid: 204c6611c0b7d2b468753003243780b1, type: 2}
 --- !u!114 &114812338801695366
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -26,9 +26,24 @@ namespace LevelEditor
             }
 
             if (mapTileStub.landType == PseudoPrefabWorldMapTileStub.LandType.Water)
+            {
                 childGameObject.name = "Rapids";
+            }
             else if (mapTileStub.landType == PseudoPrefabWorldMapTileStub.LandType.Sky)
+            {
                 childGameObject.name = "Balloon";
+            }
+            else if (
+                mapTileStub.landType == PseudoPrefabWorldMapTileStub.LandType.Snow ||
+                mapTileStub.landType == PseudoPrefabWorldMapTileStub.LandType.Horde)
+            {
+                string name = mapTileStub.landType.ToString();
+                childGameObject.name = name;
+                TileCosmetics tileCosmetics = (TileCosmetics)typeof(WorldMapTileOptimizer)
+                    .GetField("m_cosmetics", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(childGameObject.GetComponent<WorldMapTileOptimizer>());
+                tileCosmetics.m_name = name;
+            }
 
             Material material = PseudoPrefabManagerBase.LoadAsset<Material>(mapTileStub.matSO);
             MeshRenderer meshRenderer = childGameObject.RequestComponentRecursive<MeshRenderer>();

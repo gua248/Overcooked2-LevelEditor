@@ -1,4 +1,5 @@
 ﻿using LevelEditorStub;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -21,6 +22,23 @@ namespace LevelEditor
                 .GetField("m_avatar", BindingFlags.Instance | BindingFlags.NonPublic)
                 .SetValue(worldMapCamera, childGameObject);
             childGameObject.GetComponent<MapAvatarControls>().m_bStartOnFirstNode = false;
+
+            GameObject hordeTrail = PseudoPrefabManagerBase.LoadAsset(mapAvatarStub.hordeTrailSO);
+            MapAvatarTrail mapAvatarTrail = childGameObject.GetComponent<MapAvatarTrail>();
+            var field = typeof(MapAvatarTrail).GetField("m_configs", BindingFlags.Instance | BindingFlags.NonPublic);
+            var configs = (Array)field.GetValue(mapAvatarTrail);
+            var type = configs.GetType().GetElementType();
+            var result = Array.CreateInstance(type, configs.Length * 2);
+            Array.Copy(configs, result, configs.Length);
+            var clone = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+            for (int i = 0; i < configs.Length; i++)
+            {
+                object copy = clone.Invoke(configs.GetValue(i), null);
+                type.GetField("m_prefab").SetValue(copy, hordeTrail);
+                type.GetField("m_trailableTiles").SetValue(copy, new[] { "Horde" });
+                result.SetValue(copy, configs.Length + i);
+            }
+            field.SetValue(mapAvatarTrail, result);
         }
 
         public override void Cleanup()

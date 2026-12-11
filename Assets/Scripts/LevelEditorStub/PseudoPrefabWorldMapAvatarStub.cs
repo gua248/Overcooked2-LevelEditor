@@ -7,5 +7,6 @@ namespace LevelEditorStub
     public class PseudoPrefabWorldMapAvatarStub : PseudoPrefabStub
     {
         [SerializeField] public GameObject cameraGO;
+        [SerializeField] public PseudoPrefabSO hordeTrailSO;
     }
 }
