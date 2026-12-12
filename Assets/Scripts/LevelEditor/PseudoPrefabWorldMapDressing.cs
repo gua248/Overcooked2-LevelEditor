@@ -135,6 +135,13 @@ namespace LevelEditor
                             break;
                         }
 
+                    case "p_dlc4_map_river_02":
+                        {
+                            Transform t = childGameObject.transform.Find("Scenery_Optimizer/Mesh/ripples");
+                            t.localPosition = new Vector3(0f, 0.016f, 0f);
+                            break;
+                        }
+
                     default:
                         break;
                 }
