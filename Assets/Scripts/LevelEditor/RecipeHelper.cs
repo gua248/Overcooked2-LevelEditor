@@ -508,7 +508,9 @@ namespace LevelEditor
                 return coal;
             }
 
-            var optionalRecipeMatchListItems = (PseudoPrefabManagerBase.Instance as PseudoPrefabManager).stub.levelInfo.optionalRecipeMatchListItems;
+            PseudoPrefabManager pseudoPrefabManager = PseudoPrefabManagerBase.Instance as PseudoPrefabManager;
+            if (pseudoPrefabManager == null) return originalPrefab;
+            var optionalRecipeMatchListItems = pseudoPrefabManager.stub.levelInfo.optionalRecipeMatchListItems;
             if (optionalRecipeMatchListItems == null) return originalPrefab;
             foreach (var optionalRecipe in optionalRecipeMatchListItems)
             {

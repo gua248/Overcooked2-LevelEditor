@@ -11,7 +11,11 @@ namespace LevelEditor
         public override void Setup()
         {
             PseudoPrefabTerminalStub terminalStub = (PseudoPrefabTerminalStub)stub;
-            childGameObject.GetComponent<Terminal>().m_pilotableObject = terminalStub.pilotableObject.GetComponent<PilotMovement>();
+            if (terminalStub.pilotableObject != null)
+            {
+                childGameObject.GetComponent<Terminal>().m_pilotableObject = terminalStub.pilotableObject.GetComponent<PilotMovement>();
+            }
+
             foreach (var component in childGameObject.GetComponents<ForwardTriggerToTarget>())
             {
                 DestroyImmediate(component);

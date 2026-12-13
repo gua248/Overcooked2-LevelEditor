@@ -21,6 +21,7 @@ namespace LevelEditor
             PseudoPrefabWorldMapNodeStub nodeStub = (PseudoPrefabWorldMapNodeStub)stub;
             childGameObject.GetComponent<LevelPortalMapNode>().m_levelIndex = nodeStub.levelIndex;
             WorldMapPseudoPrefabManager manager = PseudoPrefabManagerBase.Instance as WorldMapPseudoPrefabManager;
+            if (manager == null) return;
             SceneDirectoryData sceneDirectoryData = manager.stub.FlowManagerGO.GetComponent<WorldMapFlowController>().GetSceneDirectory();
             if (sceneDirectoryData != null &&
                 sceneDirectoryData.Scenes[nodeStub.levelIndex].SceneVarients[0].LevelConfig is HordeLevelConfig)

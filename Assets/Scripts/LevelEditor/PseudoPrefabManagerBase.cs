@@ -42,6 +42,28 @@ namespace LevelEditor
             }
         }
 
+#if UNITY_EDITOR
+        public bool IsReadyForPreview
+        {
+            get
+            {
+                return 
+                    assetBundleManifest != null && 
+                    !initializing && 
+                    GameEditState == GameEditState.Edit;
+            }
+        }
+
+        public static event System.Action PreviewResourcesChanging;
+
+        private static void NotifyPreviewResourcesChanging()
+        {
+            var callback = PreviewResourcesChanging;
+            if (callback != null)
+                callback();
+        }
+#endif
+
         protected virtual void Awake() { }
 
         private void OnEnable()
@@ -78,7 +100,9 @@ namespace LevelEditor
         public virtual void Init()
         {
             initializing = true;
-
+#if UNITY_EDITOR
+            NotifyPreviewResourcesChanging();
+#endif
             EnsureLoadAllAssetBundles();
             if (GameEditState == GameEditState.Game || GameEditState == GameEditState.Edit)
             {
@@ -92,6 +116,9 @@ namespace LevelEditor
 
         public virtual void DeInit()
         {
+#if UNITY_EDITOR
+            NotifyPreviewResourcesChanging();
+#endif
             UnSetAssetRef();
             ClearAllPseudoPrefabs();
             RuntimePrefabManager.ClearAllRuntimePrefabs(true);
