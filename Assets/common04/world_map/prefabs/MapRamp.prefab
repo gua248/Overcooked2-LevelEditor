@@ -98,7 +98,6 @@ GameObject:
   serializedVersion: 5
   m_Component:
   - component: {fileID: 4572760519945904}
-  - component: {fileID: 114498449378696258}
   - component: {fileID: 114124623267026050}
   - component: {fileID: 114288580479102854}
   m_Layer: 9
@@ -290,18 +289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pseudoPrefabSO: {fileID: 11400000, guid: 4f0757c0c9743ca4c898225f9cd1ac1e, type: 2}
---- !u!114 &114498449378696258
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1778700246341292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ec2f82ec29d57e85f9ba42e34005ff0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_keepWorldPosition: 1
 --- !u!114 &114948495156322706
 MonoBehaviour:
   m_ObjectHideFlags: 1
