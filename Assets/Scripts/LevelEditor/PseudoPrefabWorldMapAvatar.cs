@@ -43,6 +43,14 @@ namespace LevelEditor
                 result.SetValue(copy, configs.Length + i);
             }
             field.SetValue(mapAvatarTrail, result);
+
+            // fix: Assertion failure caused by distance sorting and scale 0 in animation
+            ParticleSystemRenderer[] particleSystemRenderers = childGameObject.GetComponentsInChildren<ParticleSystemRenderer>(true);
+            foreach (ParticleSystemRenderer particleSystemRenderer in particleSystemRenderers)
+            {
+                if (particleSystemRenderer.sortMode == ParticleSystemSortMode.Distance)
+                    particleSystemRenderer.sortMode = ParticleSystemSortMode.None;
+            }
         }
 
         public override void Cleanup()
