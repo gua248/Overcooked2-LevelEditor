@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: mat_map_water
+  m_Shader: {fileID: 4800000, guid: 4b879df72dbc2bd0bddc79e75439b9c4, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: 79766243f7f9028e380d8f9420f1b4a6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap_2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DiffuseMap:
+        m_Texture: {fileID: 2800000, guid: c4ec039c0d70fb65604ac591676a805f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DiffuseMap2:
+        m_Texture: {fileID: 2800000, guid: df9b9cc75bf7a894c8bf8db3d9dbf182, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _distortion:
+        m_Texture: {fileID: 2800000, guid: 6eaf2661dbd35a21edd682a8c2f9d3ef, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Blend: 1
+    - _DistortionIntensity: 2
+    - _DistortionScale: 0.21
+    - _Metallic: 0
+    - _Roughness: 0.5
+    - _UseControlledTime: 0
+    - _WorldUVMultipllier: 0.2
+    - _scroll_speed: -0.2
+    m_Colors:
+    - _colourmultiplier: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &114116160262709372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cff7c13895ab9e47a5e02d4619cc3b9, type: 3}
+  m_Name: mat_map_water_so
+  m_EditorClassIdentifier: 
+  prefabName: 
+  bundleName: 
+  assetPath: 
+  asset: {fileID: 2100000}
