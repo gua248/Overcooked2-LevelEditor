@@ -142,6 +142,13 @@ namespace LevelEditor
                             break;
                         }
 
+                    case "map_beachball":
+                        {
+                            Transform t = childGameObject.transform.Find("Scenery_Optimizer/Mesh");
+                            t.gameObject.layer = LayerMask.NameToLayer("Attachments");
+                            break;
+                        }
+
                     default:
                         break;
                 }
