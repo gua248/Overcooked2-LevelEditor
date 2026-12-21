@@ -98,6 +98,19 @@ public class ServerTray : ServerPlate
 		public AssembledDefinitionNode RemoveIngredient(int i)
 		{
 			AssembledDefinitionNode result = m_contents[i];
+			// patch
+			if (m_addToReal)
+			{
+				for (int j = 0; j < m_actualContainer.GetContentsCount(); j++)
+				{
+					if (AssembledDefinitionNode.MatchingAlreadySimple(result, m_actualContainer.GetContentsElement(j)))
+					{
+						m_actualContainer.RemoveIngredient(j);
+						break;
+					}
+				}
+			}
+			// patch
 			m_contents.RemoveAt(i);
 			return result;
 		}
