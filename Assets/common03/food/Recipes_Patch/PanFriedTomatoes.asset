@@ -8,9 +8,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cff7c13895ab9e47a5e02d4619cc3b9, type: 3}
+  m_Script: {fileID: 11500000, guid: 753d9e70603f6a140b05f30f176ec2dd, type: 3}
   m_Name: PanFriedTomatoes
   m_EditorClassIdentifier: 
   prefabName: PanFriedTomatoes
   bundleName: bundle18
   assetPath: Assets/data/orderdefinitions/cookedingredients/PanFriedTomatoes.asset
+  asset: {fileID: 0}
+  score: 0
