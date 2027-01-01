@@ -23,7 +23,7 @@ namespace LevelEditorStub
         private string lastVersion;
 
         [SerializeField, HideInInspector]
-        private string baseUID; // 对象诞生时生成的唯一底码
+        public string baseUID; // 对象诞生时生成的唯一底码
 
         private void OnValidate()
         {
